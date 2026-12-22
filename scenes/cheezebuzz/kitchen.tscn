@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://o52lwatkmjow"]
+
+[ext_resource type="Texture2D" uid="uid://bnsg36c8n4y01" path="res://assets/kitchen/kitchen.png" id="1_2vvyg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ckrm4"]
+atlas = ExtResource("1_2vvyg")
+region = Rect2(0, 92.428116, 256.05103, 74.98457)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_budo3"]
+atlas = ExtResource("1_2vvyg")
+region = Rect2(120, 212, 35.469666, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2vvyg"]
+atlas = ExtResource("1_2vvyg")
+region = Rect2(353, 171, 5, 19)
+
+[node name="cheezebuzz" type="Node2D" unique_id=192065637]
+
+[node name="tabletop" type="Sprite2D" parent="." unique_id=1982324891]
+position = Vector2(640.2163, 537)
+scale = Vector2(5, 5)
+texture = SubResource("AtlasTexture_ckrm4")
+
+[node name="stove" type="Sprite2D" parent="." unique_id=904825475]
+position = Vector2(285, 534)
+scale = Vector2(4.6875, 4.6875)
+texture = SubResource("AtlasTexture_budo3")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=584116479]
+texture = SubResource("AtlasTexture_2vvyg")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=1137378842]

@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dd6mjv06thfsa"]
+
+[ext_resource type="Texture2D" uid="uid://bnsg36c8n4y01" path="res://assets/kitchen/kitchen.png" id="1_k8ib0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q4xgk"]
+atlas = ExtResource("1_k8ib0")
+region = Rect2(80, 3, 16, 6)
+
+[node name="cheese_piece" type="Node2D" unique_id=1131375701]
+
+[node name="cheese_piece" type="Sprite2D" parent="." unique_id=1625054077]
+scale = Vector2(5, 5)
+texture = SubResource("AtlasTexture_q4xgk")

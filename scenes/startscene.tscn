@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://ci7mgkngvxn2r"]
+
+[ext_resource type="Texture2D" uid="uid://bqtwx1btf67wb" path="res://assets/UI/Startscene.png" id="1_wqy1k"]
+[ext_resource type="Texture2D" uid="uid://bnsg36c8n4y01" path="res://assets/kitchen/kitchen.png" id="2_ckrm4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ckrm4"]
+atlas = ExtResource("2_ckrm4")
+region = Rect2(211.42368, 207.5725, 44.526917, 42.427505)
+
+[node name="Startscene" type="Control" unique_id=870055895]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=622518259]
+layout_mode = 0
+offset_right = 1158.0
+offset_bottom = 655.0
+texture = ExtResource("1_wqy1k")
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=465797183]
+layout_mode = 0
+offset_left = 801.00006
+offset_top = 120.0
+offset_right = 845.00006
+offset_bottom = 162.0
+scale = Vector2(7, 7)
+texture_normal = SubResource("AtlasTexture_ckrm4")
+stretch_mode = 3

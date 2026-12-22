@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://cc6xj8owo5err"]
+
+[ext_resource type="PackedScene" uid="uid://o52lwatkmjow" path="res://scenes/cheezebuzz/kitchen.tscn" id="1_5a0ln"]
+[ext_resource type="Script" uid="uid://db676tbrtrsan" path="res://scrips/cheezebuzz/cookingsytem_cheezebuzz.gd" id="1_q4xgk"]
+[ext_resource type="Texture2D" uid="uid://bnsg36c8n4y01" path="res://assets/kitchen/kitchen.png" id="2_7vs2t"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7vs2t"]
+atlas = ExtResource("2_7vs2t")
+region = Rect2(65, 207, 47, 43)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2vvyg"]
+atlas = ExtResource("2_7vs2t")
+region = Rect2(177, 26, 26, 13)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wual8"]
+radius = 35.998657
+height = 133.99988
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q4xgk"]
+atlas = ExtResource("2_7vs2t")
+region = Rect2(6, 2, 37, 21)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q4xgk"]
+size = Vector2(171, 88)
+
+[node name="cookingsytem_cheezebuzz" type="Node2D" unique_id=493173970]
+script = ExtResource("1_q4xgk")
+
+[node name="cheezebuzz" parent="." unique_id=192065637 instance=ExtResource("1_5a0ln")]
+
+[node name="lettuce,tomato,cheeze" type="Node2D" parent="." unique_id=1574479043]
+
+[node name="tray" type="Sprite2D" parent="lettuce,tomato,cheeze" unique_id=899621595]
+position = Vector2(748, 519.00006)
+scale = Vector2(5, 5)
+texture = SubResource("AtlasTexture_7vs2t")
+
+[node name="cheese" type="Node2D" parent="lettuce,tomato,cheeze" unique_id=1942917923]
+
+[node name="cheesepic" type="Sprite2D" parent="lettuce,tomato,cheeze/cheese" unique_id=1578394642]
+position = Vector2(761.00006, 573.00006)
+scale = Vector2(5, 5)
+texture = SubResource("AtlasTexture_2vvyg")
+
+[node name="cheesearea" type="Area2D" parent="lettuce,tomato,cheeze/cheese" unique_id=426723604]
+
+[node name="cheese_collision" type="CollisionShape2D" parent="lettuce,tomato,cheeze/cheese/cheesearea" unique_id=651591318]
+position = Vector2(760, 574)
+rotation = 1.5720438
+shape = SubResource("CapsuleShape2D_wual8")
+
+[node name="plate" type="StaticBody2D" parent="lettuce,tomato,cheeze" unique_id=1051230338]
+position = Vector2(539, 589)
+
+[node name="platepic" type="Sprite2D" parent="lettuce,tomato,cheeze/plate" unique_id=1590596678]
+scale = Vector2(5, 5)
+texture = SubResource("AtlasTexture_q4xgk")
+
+[node name="plate_collision" type="CollisionShape2D" parent="lettuce,tomato,cheeze/plate" unique_id=1330567967 groups=["burger"]]
+position = Vector2(0.5, -3)
+shape = SubResource("RectangleShape2D_q4xgk")
+
+[connection signal="body_entered" from="lettuce,tomato,cheeze/cheese/cheesearea" to="." method="_on_cheesearea_body_entered"]
+[connection signal="body_exited" from="lettuce,tomato,cheeze/cheese/cheesearea" to="." method="_on_cheesearea_body_exited"]
+[connection signal="mouse_entered" from="lettuce,tomato,cheeze/cheese/cheesearea" to="." method="_on_cheesearea_mouse_entered"]
+[connection signal="mouse_exited" from="lettuce,tomato,cheeze/cheese/cheesearea" to="." method="_on_cheesearea_mouse_exited"]
