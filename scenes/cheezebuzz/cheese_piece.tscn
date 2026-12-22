@@ -9,5 +9,6 @@ region = Rect2(80, 3, 16, 6)
 [node name="cheese_piece" type="Node2D" unique_id=1131375701]
 
 [node name="cheese_piece" type="Sprite2D" parent="." unique_id=1625054077]
+position = Vector2(761, 573)
 scale = Vector2(5, 5)
 texture = SubResource("AtlasTexture_q4xgk")

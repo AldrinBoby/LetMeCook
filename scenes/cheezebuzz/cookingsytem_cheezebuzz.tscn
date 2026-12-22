@@ -60,6 +60,8 @@ texture = SubResource("AtlasTexture_q4xgk")
 position = Vector2(0.5, -3)
 shape = SubResource("RectangleShape2D_q4xgk")
 
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1845681817]
+
 [connection signal="body_entered" from="lettuce,tomato,cheeze/cheese/cheesearea" to="." method="_on_cheesearea_body_entered"]
 [connection signal="body_exited" from="lettuce,tomato,cheeze/cheese/cheesearea" to="." method="_on_cheesearea_body_exited"]
 [connection signal="mouse_entered" from="lettuce,tomato,cheeze/cheese/cheesearea" to="." method="_on_cheesearea_mouse_entered"]
