@@ -1,5 +1,11 @@
 extends Node
 
+class burger:
+	var cheese:int=0
+	var tomato:int=0
+	var lettuce:int=0
+	var buns:int=0
+var cburger =burger.new()
 var is_dragging = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
