@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://cc6xj8owo5err"]
 
 [ext_resource type="PackedScene" uid="uid://o52lwatkmjow" path="res://scenes/cheezebuzz/kitchen.tscn" id="1_5a0ln"]
-[ext_resource type="Script" uid="uid://db676tbrtrsan" path="res://scrips/cheezebuzz/cookingsytem_cheezebuzz.gd" id="1_q4xgk"]
+[ext_resource type="Script" uid="uid://crgpfrfmqklo4" path="res://scrips/cheezebuzz/cookingsytem_cheezebuzz.gd" id="1_q4xgk"]
 [ext_resource type="Texture2D" uid="uid://bnsg36c8n4y01" path="res://assets/kitchen/kitchen.png" id="2_7vs2t"]
+[ext_resource type="Script" uid="uid://dmfnmolbeuetu" path="res://scrips/cheezebuzz/cheese.gd" id="4_lfcq2"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7vs2t"]
 atlas = ExtResource("2_7vs2t")
@@ -36,6 +37,7 @@ scale = Vector2(5, 5)
 texture = SubResource("AtlasTexture_7vs2t")
 
 [node name="cheese" type="Node2D" parent="lettuce,tomato,cheeze" unique_id=1942917923]
+script = ExtResource("4_lfcq2")
 
 [node name="cheesepic" type="Sprite2D" parent="lettuce,tomato,cheeze/cheese" unique_id=1578394642]
 position = Vector2(761.00006, 573.00006)
@@ -49,18 +51,28 @@ position = Vector2(760, 574)
 rotation = 1.5720438
 shape = SubResource("CapsuleShape2D_wual8")
 
-[node name="plate" type="StaticBody2D" parent="lettuce,tomato,cheeze" unique_id=1051230338]
+[node name="order" type="Node2D" parent="." unique_id=1815379733]
+
+[node name="plate" type="Area2D" parent="order" unique_id=1999619442]
 position = Vector2(539, 589)
 
-[node name="platepic" type="Sprite2D" parent="lettuce,tomato,cheeze/plate" unique_id=1590596678]
+[node name="platepic" type="Sprite2D" parent="order/plate" unique_id=1590596678]
 scale = Vector2(5, 5)
 texture = SubResource("AtlasTexture_q4xgk")
 
-[node name="plate_collision" type="CollisionShape2D" parent="lettuce,tomato,cheeze/plate" unique_id=1330567967 groups=["burger"]]
+[node name="plate_collision" type="CollisionShape2D" parent="order/plate" unique_id=1330567967 groups=["burger"]]
 position = Vector2(0.5, -3)
 shape = SubResource("RectangleShape2D_q4xgk")
 
-[connection signal="body_entered" from="lettuce,tomato,cheeze/cheese/cheesearea" to="." method="_on_cheesearea_body_entered"]
-[connection signal="body_exited" from="lettuce,tomato,cheeze/cheese/cheesearea" to="." method="_on_cheesearea_body_exited"]
-[connection signal="mouse_entered" from="lettuce,tomato,cheeze/cheese/cheesearea" to="." method="_on_cheesearea_mouse_entered"]
-[connection signal="mouse_exited" from="lettuce,tomato,cheeze/cheese/cheesearea" to="." method="_on_cheesearea_mouse_exited"]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1218622400]
+position = Vector2(641, 353)
+
+[node name="foodPos" type="Marker2D" parent="." unique_id=1324459113]
+position = Vector2(-224, 12)
+gizmo_extents = 109.2
+
+[connection signal="body_entered" from="lettuce,tomato,cheeze/cheese/cheesearea" to="lettuce,tomato,cheeze/cheese" method="_on_cheesearea_body_entered"]
+[connection signal="body_exited" from="lettuce,tomato,cheeze/cheese/cheesearea" to="lettuce,tomato,cheeze/cheese" method="_on_cheesearea_body_exited"]
+[connection signal="mouse_entered" from="lettuce,tomato,cheeze/cheese/cheesearea" to="lettuce,tomato,cheeze/cheese" method="_on_cheesearea_mouse_entered"]
+[connection signal="mouse_exited" from="lettuce,tomato,cheeze/cheese/cheesearea" to="lettuce,tomato,cheeze/cheese" method="_on_cheesearea_mouse_exited"]
+[connection signal="area_entered" from="order/plate" to="." method="_on_plate_area_entered"]

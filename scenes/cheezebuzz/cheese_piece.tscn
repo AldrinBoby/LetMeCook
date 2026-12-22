@@ -2,11 +2,18 @@
 
 [ext_resource type="Texture2D" uid="uid://bnsg36c8n4y01" path="res://assets/kitchen/kitchen.png" id="1_k8ib0"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k8ib0"]
+size = Vector2(82, 30)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_q4xgk"]
 atlas = ExtResource("1_k8ib0")
 region = Rect2(80, 3, 16, 6)
 
-[node name="cheese_piece" type="Node2D" unique_id=1131375701]
+[node name="cheese_piece" type="Area2D" unique_id=1821669802 groups=["cheese"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=602994249]
+position = Vector2(760, 573)
+shape = SubResource("RectangleShape2D_k8ib0")
 
 [node name="cheese_piece" type="Sprite2D" parent="." unique_id=1625054077]
 position = Vector2(761, 573)
