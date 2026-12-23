@@ -13,6 +13,7 @@ extends Node2D
 
 @onready var patty: AnimatedSprite2D = $"pan,gas/pan/patty"
 @onready var frying_sfx: AudioStreamPlayer2D = $"pan,gas/pan/frying_sfx"
+@onready var cooked: AnimationPlayer = $"pan,gas/pan/cooked"
 
 
 var in_plate_cheese:=false
@@ -21,6 +22,7 @@ var in_plate_tomato:=false
 var draggable
 var offset
 var pan_free:=true
+var patty_cooked:=false
 
 func _ready() -> void:
 	pass
@@ -60,7 +62,10 @@ func _process(delta: float) -> void:
 		elif  Input.is_action_just_released("left_click"):
 			Global.is_dragging = false
 			draggable = true
-
+	if patty_cooked and Input.is_action_just_pressed("left_click"):
+		patty_cooked=false
+		patty.hide()
+	print(Global.is_dragging)
 func _on_plate_area_entered(area: Area2D) -> void:
 	if area.is_in_group("cheese"):
 		in_plate_cheese=true
@@ -83,8 +88,19 @@ func _on_plate_mouse_exited() -> void:
 
 func _on_patty_tray_pressed() -> void:
 	if pan_free:
+		Global.patty_burned = false
 		patty.show()
+		cooked.play("RESET")
+		patty.play("burn")
 		frying_sfx.playing=1
-		await get_tree().create_timer(6).timeout
-		patty.hide()
+		await get_tree().create_timer(2).timeout
+		patty.play("idle")
 		frying_sfx.playing=0
+		patty_cooked=true
+		if patty_cooked:
+			cooked.play("cooked")
+		Global.patty_cooked = true
+		await get_tree().create_timer(8).timeout
+		cooked.play("burned")
+		Global.patty_burned = true
+		

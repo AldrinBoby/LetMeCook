@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://dmfnmolbeuetu" path="res://scrips/cheezebuzz/cheese.gd" id="4_lfcq2"]
 [ext_resource type="Script" uid="uid://da37emdsigdkc" path="res://scrips/cheezebuzz/lettuce.gd" id="5_sxigc"]
 [ext_resource type="Script" uid="uid://cayw861nb3due" path="res://scrips/cheezebuzz/tomato.gd" id="6_v8v1p"]
+[ext_resource type="Script" uid="uid://bj8k5sxpgp08y" path="res://scrips/cheezebuzz/cooked_patty.gd" id="7_dmx6q"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cmqj2"]
 atlas = ExtResource("2_7vs2t")
@@ -101,6 +102,60 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="Animation" id="Animation_dmx6q"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("patty:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_5ckr4"]
+resource_name = "burned"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("patty:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.0333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_k4uuu"]
+resource_name = "cooked"
+length = 0.6
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("patty:modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5ckr4"]
+_data = {
+&"RESET": SubResource("Animation_dmx6q"),
+&"burned": SubResource("Animation_5ckr4"),
+&"cooked": SubResource("Animation_k4uuu")
+}
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_7osrn"]
 atlas = ExtResource("2_7vs2t")
 region = Rect2(34, 176, 29, 17)
@@ -132,6 +187,9 @@ region = Rect2(171, 10, 23, 13)
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_v8v1p"]
 radius = 27.994263
 height = 104.46045
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_munxb"]
+size = Vector2(101, 42)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_v8v1p"]
 atlas = ExtResource("2_7vs2t")
@@ -196,6 +254,9 @@ position = Vector2(-51.200005, -98.99999)
 scale = Vector2(0.19999999, 0.19999999)
 stream = ExtResource("4_gtrf1")
 
+[node name="cooked" type="AnimationPlayer" parent="pan,gas/pan" unique_id=1944303806]
+libraries/ = SubResource("AnimationLibrary_5ckr4")
+
 [node name="patty_tray" type="TextureButton" parent="pan,gas" unique_id=1489350064]
 offset_left = 64.0
 offset_top = 547.00006
@@ -247,6 +308,16 @@ position = Vector2(-31, -79)
 position = Vector2(757, 579)
 rotation = 1.4940631
 shape = SubResource("CapsuleShape2D_v8v1p")
+
+[node name="pattyarea" type="Node2D" parent="lettuce,tomato,cheeze" unique_id=979463436]
+position = Vector2(284, 494)
+script = ExtResource("7_dmx6q")
+
+[node name="pattyarea" type="Area2D" parent="lettuce,tomato,cheeze/pattyarea" unique_id=1352880974]
+
+[node name="pattycollision" type="CollisionShape2D" parent="lettuce,tomato,cheeze/pattyarea/pattyarea" unique_id=552767406]
+position = Vector2(-3, 0)
+shape = SubResource("RectangleShape2D_munxb")
 
 [node name="tomato" type="Node2D" parent="lettuce,tomato,cheeze" unique_id=1963945501]
 script = ExtResource("6_v8v1p")
@@ -339,6 +410,8 @@ position = Vector2(641, 353)
 [connection signal="mouse_exited" from="lettuce,tomato,cheeze/cheese/cheesearea" to="lettuce,tomato,cheeze/cheese" method="_on_cheesearea_mouse_exited"]
 [connection signal="mouse_entered" from="lettuce,tomato,cheeze/lettuce/lettucearea" to="lettuce,tomato,cheeze/lettuce" method="_on_lettucearea_mouse_entered"]
 [connection signal="mouse_exited" from="lettuce,tomato,cheeze/lettuce/lettucearea" to="lettuce,tomato,cheeze/lettuce" method="_on_lettucearea_mouse_exited"]
+[connection signal="mouse_entered" from="lettuce,tomato,cheeze/pattyarea/pattyarea" to="lettuce,tomato,cheeze/pattyarea" method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="lettuce,tomato,cheeze/pattyarea/pattyarea" to="lettuce,tomato,cheeze/pattyarea" method="_on_area_2d_mouse_exited"]
 [connection signal="mouse_entered" from="lettuce,tomato,cheeze/tomato/tomatoarea" to="lettuce,tomato,cheeze/tomato" method="_on_tomatoarea_mouse_entered"]
 [connection signal="mouse_exited" from="lettuce,tomato,cheeze/tomato/tomatoarea" to="lettuce,tomato,cheeze/tomato" method="_on_tomatoarea_mouse_exited"]
 [connection signal="pressed" from="lettuce,tomato,cheeze/bun" to="." method="_on_bun_pressed"]

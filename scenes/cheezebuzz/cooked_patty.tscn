@@ -1,70 +1,22 @@
 [gd_scene format=3 uid="uid://db4e0hqlebq73"]
 
-[ext_resource type="Script" uid="uid://bj8k5sxpgp08y" path="res://scrips/cheezebuzz/cooked_patty.gd" id="1_munxb"]
 [ext_resource type="Texture2D" uid="uid://bnsg36c8n4y01" path="res://assets/kitchen/kitchen.png" id="1_tl1vr"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_81dqb"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_dmx6q"]
 atlas = ExtResource("1_tl1vr")
 region = Rect2(2, 228, 12, 4)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_munxb"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tl1vr"]
 size = Vector2(60, 20)
 
-[sub_resource type="Animation" id="Animation_tl1vr"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("cooked_pattypic:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 1, 1, 1)]
-}
+[node name="cooked_patty" type="Node2D" unique_id=168075386 groups=["patty"]]
+scale = Vector2(1.2, 1.2)
 
-[sub_resource type="Animation" id="Animation_munxb"]
-resource_name = "cooked"
-length = 0.7
-loop_mode = 2
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("cooked_pattypic:modulate")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.33333334, 0.6333333),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 0, 0.26666668, 1), Color(1, 1, 1, 1)]
-}
+[node name="Area2D" type="Area2D" parent="." unique_id=1788589491]
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_5n8lc"]
-_data = {
-&"RESET": SubResource("Animation_tl1vr"),
-&"cooked": SubResource("Animation_munxb")
-}
-
-[node name="cooked_patty" type="Node2D" unique_id=979463436]
-script = ExtResource("1_munxb")
-
-[node name="Area2D" type="Area2D" parent="." unique_id=1352880974]
-
-[node name="cooked_pattypic" type="Sprite2D" parent="Area2D" unique_id=430248529]
+[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=846441924]
 scale = Vector2(5, 5)
-texture = SubResource("AtlasTexture_81dqb")
+texture = SubResource("AtlasTexture_dmx6q")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=552767406]
-shape = SubResource("RectangleShape2D_munxb")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Area2D" unique_id=2066584651]
-libraries/ = SubResource("AnimationLibrary_5n8lc")
-autoplay = &"cooked"
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1559110169]
-
-[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
-[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1529124125]
+shape = SubResource("RectangleShape2D_tl1vr")

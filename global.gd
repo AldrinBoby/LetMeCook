@@ -7,6 +7,8 @@ class burger:
 	var buns:bool=false
 var cburger =burger.new()
 var is_dragging = false
+var patty_cooked := false
+var patty_burned := false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass

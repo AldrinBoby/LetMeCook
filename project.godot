@@ -43,6 +43,7 @@ burger=""
 cheese=""
 lettuce=""
 tomato=""
+patty=""
 
 [gui]
 
