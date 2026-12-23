@@ -1,12 +1,18 @@
 extends Node2D
-@onready var food_pos: Marker2D = $order/foodPos
+
 @onready var bun_1: Sprite2D = $order/bun1/bun1
 @onready var bun_1_pos: Marker2D = $order/bun1pos
 @onready var bun_2: Sprite2D = $order/bun2/bun2
 @onready var bun_2_pos: Marker2D = $order/bun2pos
+
 @onready var order: Node2D = $order
+@onready var food_pos: Marker2D = $order/foodPos
 @onready var lettucepos: Marker2D = $order/lettucepos
 @onready var tomatopos: Marker2D = $order/tomatopos
+
+
+@onready var patty: AnimatedSprite2D = $"pan,gas/pan/patty"
+@onready var frying_sfx: AudioStreamPlayer2D = $"pan,gas/pan/frying_sfx"
 
 
 var in_plate_cheese:=false
@@ -14,6 +20,7 @@ var in_plate_lettuce:=false
 var in_plate_tomato:=false
 var draggable
 var offset
+var pan_free:=true
 
 func _ready() -> void:
 	pass
@@ -41,8 +48,7 @@ func _process(delta: float) -> void:
 		for tomato in get_tree().get_nodes_in_group("tomato"):
 			var movet = tomato.create_tween()
 			movet.tween_property(tomato,"global_position",tomatopos.global_position,0.1)
-		Global.cburger.lettuce += 1
-		print(Global.cburger.lettuce)
+		Global.cburger.tomato += 1
 	
 	if draggable:
 		if Input.is_action_just_pressed("left_click") and draggable:
@@ -66,7 +72,7 @@ func _on_plate_area_entered(area: Area2D) -> void:
 func _on_bun_pressed() -> void:
 	bun_1.global_position=bun_1_pos.global_position
 	bun_2.global_position=bun_2_pos.global_position
-
+	Global.cburger.buns=true
 func _on_plate_mouse_entered() -> void:
 	if not Global.is_dragging:
 		draggable=true
@@ -74,3 +80,11 @@ func _on_plate_mouse_entered() -> void:
 func _on_plate_mouse_exited() -> void:
 	if not Global.is_dragging:
 		draggable=false
+
+func _on_patty_tray_pressed() -> void:
+	if pan_free:
+		patty.show()
+		frying_sfx.playing=1
+		await get_tree().create_timer(6).timeout
+		patty.hide()
+		frying_sfx.playing=0

@@ -3,9 +3,111 @@
 [ext_resource type="PackedScene" uid="uid://o52lwatkmjow" path="res://scenes/cheezebuzz/kitchen.tscn" id="1_5a0ln"]
 [ext_resource type="Script" uid="uid://crgpfrfmqklo4" path="res://scrips/cheezebuzz/cookingsytem_cheezebuzz.gd" id="1_q4xgk"]
 [ext_resource type="Texture2D" uid="uid://bnsg36c8n4y01" path="res://assets/kitchen/kitchen.png" id="2_7vs2t"]
+[ext_resource type="AudioStream" uid="uid://bmfmrxl0gmx7j" path="res://assets/sfx/frying.mp3" id="4_gtrf1"]
 [ext_resource type="Script" uid="uid://dmfnmolbeuetu" path="res://scrips/cheezebuzz/cheese.gd" id="4_lfcq2"]
 [ext_resource type="Script" uid="uid://da37emdsigdkc" path="res://scrips/cheezebuzz/lettuce.gd" id="5_sxigc"]
 [ext_resource type="Script" uid="uid://cayw861nb3due" path="res://scrips/cheezebuzz/tomato.gd" id="6_v8v1p"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cmqj2"]
+atlas = ExtResource("2_7vs2t")
+region = Rect2(128, 60, 16, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1peuf"]
+atlas = ExtResource("2_7vs2t")
+region = Rect2(32, 228, 16, 21)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_otmp8"]
+atlas = ExtResource("2_7vs2t")
+region = Rect2(48, 228, 16, 21)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_v35ml"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cmqj2")
+}],
+"loop": 1,
+"name": &"off",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1peuf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_otmp8")
+}],
+"loop": 1,
+"name": &"on",
+"speed": 11.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yp7tr"]
+atlas = ExtResource("2_7vs2t")
+region = Rect2(18, 214, 42, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k4uuu"]
+atlas = ExtResource("2_7vs2t")
+region = Rect2(256, 0, 16, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4e11v"]
+atlas = ExtResource("2_7vs2t")
+region = Rect2(272, 0, 16, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tqt57"]
+atlas = ExtResource("2_7vs2t")
+region = Rect2(288, 0, 16, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r6xt7"]
+atlas = ExtResource("2_7vs2t")
+region = Rect2(304, 0, 16, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6h5lv"]
+atlas = ExtResource("2_7vs2t")
+region = Rect2(320, 0, 16, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fklxc"]
+atlas = ExtResource("2_7vs2t")
+region = Rect2(0, 225, 16, 9)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cmqj2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k4uuu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4e11v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tqt57")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r6xt7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6h5lv")
+}],
+"loop": 1,
+"name": &"burn",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fklxc")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7osrn"]
+atlas = ExtResource("2_7vs2t")
+region = Rect2(34, 176, 29, 17)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_flefr"]
+atlas = ExtResource("2_7vs2t")
+region = Rect2(66, 176, 29, 17)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dmx6q"]
 atlas = ExtResource("2_7vs2t")
@@ -41,11 +143,11 @@ height = 83.93335
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gtrf1"]
 atlas = ExtResource("2_7vs2t")
-region = Rect2(210, 5, 29, 12)
+region = Rect2(210, 4, 29, 12)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5ckr4"]
 atlas = ExtResource("2_7vs2t")
-region = Rect2(209, 18, 31, 14)
+region = Rect2(210, 20, 29, 12)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q4xgk"]
 atlas = ExtResource("2_7vs2t")
@@ -66,6 +168,42 @@ region = Rect2(128, 0, 16, 7)
 script = ExtResource("1_q4xgk")
 
 [node name="cheezebuzz" parent="." unique_id=192065637 instance=ExtResource("1_5a0ln")]
+
+[node name="pan,gas" type="Node2D" parent="." unique_id=1620000352]
+
+[node name="fire" type="AnimatedSprite2D" parent="pan,gas" unique_id=1172974136]
+position = Vector2(283.00003, 495)
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_v35ml")
+animation = &"on"
+autoplay = "on"
+
+[node name="pan" type="Sprite2D" parent="pan,gas" unique_id=297885690]
+position = Vector2(256.00003, 495)
+scale = Vector2(5, 5)
+texture = SubResource("AtlasTexture_yp7tr")
+
+[node name="patty" type="AnimatedSprite2D" parent="pan,gas/pan" unique_id=1184706671]
+visible = false
+position = Vector2(5.599992, -1.1999984)
+scale = Vector2(1.1999999, 1.1999999)
+sprite_frames = SubResource("SpriteFrames_cmqj2")
+animation = &"burn"
+autoplay = "burn"
+
+[node name="frying_sfx" type="AudioStreamPlayer2D" parent="pan,gas/pan" unique_id=1476044581]
+position = Vector2(-51.200005, -98.99999)
+scale = Vector2(0.19999999, 0.19999999)
+stream = ExtResource("4_gtrf1")
+
+[node name="patty_tray" type="TextureButton" parent="pan,gas" unique_id=1489350064]
+offset_left = 64.0
+offset_top = 547.00006
+offset_right = 93.0
+offset_bottom = 564.00006
+scale = Vector2(5, 5)
+texture_normal = SubResource("AtlasTexture_7osrn")
+texture_hover = SubResource("AtlasTexture_flefr")
 
 [node name="lettuce,tomato,cheeze" type="Node2D" parent="." unique_id=1574479043]
 
@@ -170,6 +308,8 @@ texture = SubResource("AtlasTexture_p05vq")
 
 [node name="lettuce" type="Node2D" parent="order" unique_id=883072271]
 
+[node name="patty" type="Node2D" parent="order" unique_id=880641203]
+
 [node name="cheese" type="Node2D" parent="order" unique_id=1549356719]
 
 [node name="tomato" type="Node2D" parent="order" unique_id=202621880]
@@ -192,6 +332,7 @@ gizmo_extents = 76.1
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1218622400]
 position = Vector2(641, 353)
 
+[connection signal="pressed" from="pan,gas/patty_tray" to="." method="_on_patty_tray_pressed"]
 [connection signal="body_entered" from="lettuce,tomato,cheeze/cheese/cheesearea" to="lettuce,tomato,cheeze/cheese" method="_on_cheesearea_body_entered"]
 [connection signal="body_exited" from="lettuce,tomato,cheeze/cheese/cheesearea" to="lettuce,tomato,cheeze/cheese" method="_on_cheesearea_body_exited"]
 [connection signal="mouse_entered" from="lettuce,tomato,cheeze/cheese/cheesearea" to="lettuce,tomato,cheeze/cheese" method="_on_cheesearea_mouse_entered"]
