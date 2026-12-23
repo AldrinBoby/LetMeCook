@@ -9,6 +9,7 @@ extends Node2D
 @onready var food_pos: Marker2D = $order/foodPos
 @onready var lettucepos: Marker2D = $order/lettucepos
 @onready var tomatopos: Marker2D = $order/tomatopos
+@onready var pattypos: Marker2D = $order/pattypos
 
 
 @onready var patty: AnimatedSprite2D = $"pan,gas/pan/patty"
@@ -23,6 +24,7 @@ var draggable
 var offset
 var pan_free:=true
 var patty_cooked:=false
+var in_plate_patty:=false
 
 func _ready() -> void:
 	pass
@@ -52,6 +54,13 @@ func _process(delta: float) -> void:
 			movet.tween_property(tomato,"global_position",tomatopos.global_position,0.1)
 		Global.cburger.tomato += 1
 	
+	if Input.is_action_just_released("left_click") and in_plate_patty:
+		in_plate_patty= false
+		for patty in get_tree().get_nodes_in_group("patty"):
+			var movep = patty.create_tween()
+			movep.tween_property(patty,"global_position",pattypos.global_position,0.1)
+		Global.cburger.patty+=1
+
 	if draggable:
 		if Input.is_action_just_pressed("left_click") and draggable:
 			offset = order.global_position - get_global_mouse_position()
@@ -65,7 +74,6 @@ func _process(delta: float) -> void:
 	if patty_cooked and Input.is_action_just_pressed("left_click"):
 		patty_cooked=false
 		patty.hide()
-	print(Global.is_dragging)
 func _on_plate_area_entered(area: Area2D) -> void:
 	if area.is_in_group("cheese"):
 		in_plate_cheese=true
@@ -73,6 +81,9 @@ func _on_plate_area_entered(area: Area2D) -> void:
 		in_plate_lettuce=true
 	if area.is_in_group("tomato"):
 		in_plate_tomato=true
+	if area.get_parent().is_in_group("patty"):
+		in_plate_patty=true
+	print(in_plate_patty)
 	
 func _on_bun_pressed() -> void:
 	bun_1.global_position=bun_1_pos.global_position
@@ -93,7 +104,7 @@ func _on_patty_tray_pressed() -> void:
 		cooked.play("RESET")
 		patty.play("burn")
 		frying_sfx.playing=1
-		await get_tree().create_timer(2).timeout
+		await get_tree().create_timer(1).timeout
 		patty.play("idle")
 		frying_sfx.playing=0
 		patty_cooked=true

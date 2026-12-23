@@ -5,6 +5,7 @@ class burger:
 	var tomato:int=0
 	var lettuce:int=0
 	var buns:bool=false
+	var patty:int=0
 var cburger =burger.new()
 var is_dragging = false
 var patty_cooked := false
