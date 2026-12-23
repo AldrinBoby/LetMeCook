@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bmyrq2e1aabxv"]
+
+[ext_resource type="Texture2D" uid="uid://bnsg36c8n4y01" path="res://assets/kitchen/kitchen.png" id="1_jhga8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3d2ke"]
+atlas = ExtResource("1_jhga8")
+region = Rect2(97, 2, 15, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pb6ly"]
+size = Vector2(74.5, 40)
+
+[node name="lettuce" type="Area2D" unique_id=210474190 groups=["lettuce"]]
+
+[node name="lettuce_piece" type="Sprite2D" parent="." unique_id=1242552117]
+position = Vector2(761, 497)
+scale = Vector2(5, 5)
+texture = SubResource("AtlasTexture_3d2ke")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1160234643]
+position = Vector2(760.75, 497)
+shape = SubResource("RectangleShape2D_pb6ly")

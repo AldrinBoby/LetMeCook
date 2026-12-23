@@ -1,6 +1,6 @@
 extends Node2D
 @onready var cheesepic: Sprite2D = $cheesepic
-@onready var order: Node2D = $"../../order"
+@onready var order: Node2D = $"../../order/cheese"
 
 
 var cheese_piece = preload("res://scenes/cheezebuzz/cheese_piece.tscn")

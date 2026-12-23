@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://crgpfrfmqklo4" path="res://scrips/cheezebuzz/cookingsytem_cheezebuzz.gd" id="1_q4xgk"]
 [ext_resource type="Texture2D" uid="uid://bnsg36c8n4y01" path="res://assets/kitchen/kitchen.png" id="2_7vs2t"]
 [ext_resource type="Script" uid="uid://dmfnmolbeuetu" path="res://scrips/cheezebuzz/cheese.gd" id="4_lfcq2"]
+[ext_resource type="Script" uid="uid://da37emdsigdkc" path="res://scrips/cheezebuzz/lettuce.gd" id="5_sxigc"]
+[ext_resource type="Script" uid="uid://cayw861nb3due" path="res://scrips/cheezebuzz/tomato.gd" id="6_v8v1p"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7vs2t"]
 atlas = ExtResource("2_7vs2t")
@@ -16,6 +18,22 @@ region = Rect2(177, 26, 26, 13)
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wual8"]
 radius = 35.998657
 height = 133.99988
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sxigc"]
+atlas = ExtResource("2_7vs2t")
+region = Rect2(171, 10, 23, 13)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_v8v1p"]
+radius = 27.994263
+height = 104.46045
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v8v1p"]
+atlas = ExtResource("2_7vs2t")
+region = Rect2(168, 0, 17, 8)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gtrf1"]
+radius = 20.017883
+height = 83.93335
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q4xgk"]
 atlas = ExtResource("2_7vs2t")
@@ -51,7 +69,40 @@ position = Vector2(760, 574)
 rotation = 1.5720438
 shape = SubResource("CapsuleShape2D_wual8")
 
+[node name="lettuce" type="Node2D" parent="lettuce,tomato,cheeze" unique_id=1407209824]
+script = ExtResource("5_sxigc")
+
+[node name="lettucepic" type="Sprite2D" parent="lettuce,tomato,cheeze/lettuce" unique_id=231753070]
+position = Vector2(725, 499)
+scale = Vector2(5, 5)
+texture = SubResource("AtlasTexture_sxigc")
+
+[node name="lettucearea" type="Area2D" parent="lettuce,tomato,cheeze/lettuce" unique_id=9470400]
+position = Vector2(-31, -79)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="lettuce,tomato,cheeze/lettuce/lettucearea" unique_id=431601459]
+position = Vector2(757, 579)
+rotation = 1.4940631
+shape = SubResource("CapsuleShape2D_v8v1p")
+
+[node name="tomato" type="Node2D" parent="lettuce,tomato,cheeze" unique_id=1963945501]
+script = ExtResource("6_v8v1p")
+
+[node name="tomatopic" type="Sprite2D" parent="lettuce,tomato,cheeze/tomato" unique_id=1698645819]
+position = Vector2(697, 440)
+scale = Vector2(5, 5)
+texture = SubResource("AtlasTexture_v8v1p")
+
+[node name="tomatoarea" type="Area2D" parent="lettuce,tomato,cheeze/tomato" unique_id=2017378678]
+position = Vector2(-31, -79)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="lettuce,tomato,cheeze/tomato/tomatoarea" unique_id=34211202]
+position = Vector2(728, 519.0001)
+rotation = 1.5481354
+shape = SubResource("CapsuleShape2D_gtrf1")
+
 [node name="order" type="Node2D" parent="." unique_id=1815379733]
+position = Vector2(4, 0)
 
 [node name="plate" type="Area2D" parent="order" unique_id=1999619442]
 position = Vector2(539, 589)
@@ -64,6 +115,12 @@ texture = SubResource("AtlasTexture_q4xgk")
 position = Vector2(0.5, -3)
 shape = SubResource("RectangleShape2D_q4xgk")
 
+[node name="lettuce" type="Node2D" parent="order" unique_id=883072271]
+
+[node name="cheese" type="Node2D" parent="order" unique_id=1549356719]
+
+[node name="tomato" type="Node2D" parent="order" unique_id=202621880]
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1218622400]
 position = Vector2(641, 353)
 
@@ -75,4 +132,8 @@ gizmo_extents = 109.2
 [connection signal="body_exited" from="lettuce,tomato,cheeze/cheese/cheesearea" to="lettuce,tomato,cheeze/cheese" method="_on_cheesearea_body_exited"]
 [connection signal="mouse_entered" from="lettuce,tomato,cheeze/cheese/cheesearea" to="lettuce,tomato,cheeze/cheese" method="_on_cheesearea_mouse_entered"]
 [connection signal="mouse_exited" from="lettuce,tomato,cheeze/cheese/cheesearea" to="lettuce,tomato,cheeze/cheese" method="_on_cheesearea_mouse_exited"]
+[connection signal="mouse_entered" from="lettuce,tomato,cheeze/lettuce/lettucearea" to="lettuce,tomato,cheeze/lettuce" method="_on_lettucearea_mouse_entered"]
+[connection signal="mouse_exited" from="lettuce,tomato,cheeze/lettuce/lettucearea" to="lettuce,tomato,cheeze/lettuce" method="_on_lettucearea_mouse_exited"]
+[connection signal="mouse_entered" from="lettuce,tomato,cheeze/tomato/tomatoarea" to="lettuce,tomato,cheeze/tomato" method="_on_tomatoarea_mouse_entered"]
+[connection signal="mouse_exited" from="lettuce,tomato,cheeze/tomato/tomatoarea" to="lettuce,tomato,cheeze/tomato" method="_on_tomatoarea_mouse_exited"]
 [connection signal="area_entered" from="order/plate" to="." method="_on_plate_area_entered"]

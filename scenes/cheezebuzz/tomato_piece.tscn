@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://tx7c670imtwq"]
+
+[ext_resource type="Texture2D" uid="uid://bnsg36c8n4y01" path="res://assets/kitchen/kitchen.png" id="1_q3jae"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v8v1p"]
+atlas = ExtResource("1_q3jae")
+region = Rect2(113, 2, 15, 5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7vl4p"]
+size = Vector2(76, 25)
+
+[node name="tomato_piece" type="Area2D" unique_id=967975254 groups=["tomato"]]
+position = Vector2(2, -1)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=845891263]
+position = Vector2(670, 427)
+scale = Vector2(5, 5)
+texture = SubResource("AtlasTexture_v8v1p")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1189649116]
+position = Vector2(670, 427)
+shape = SubResource("RectangleShape2D_7vl4p")
