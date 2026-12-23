@@ -1,11 +1,19 @@
 extends Node2D
-@onready var food_pos: Marker2D = $foodPos
+@onready var food_pos: Marker2D = $order/foodPos
+@onready var bun_1: Sprite2D = $order/bun1/bun1
+@onready var bun_1_pos: Marker2D = $order/bun1pos
+@onready var bun_2: Sprite2D = $order/bun2/bun2
+@onready var bun_2_pos: Marker2D = $order/bun2pos
+@onready var order: Node2D = $order
+@onready var lettucepos: Marker2D = $order/lettucepos
+@onready var tomatopos: Marker2D = $order/tomatopos
 
 
 var in_plate_cheese:=false
 var in_plate_lettuce:=false
 var in_plate_tomato:=false
-
+var draggable
+var offset
 
 func _ready() -> void:
 	pass
@@ -17,14 +25,14 @@ func _process(delta: float) -> void:
 		in_plate_cheese = false
 		for cheese in get_tree().get_nodes_in_group("cheese"):
 			var move = cheese.create_tween()
-			move.tween_property(cheese,"global_position",food_pos.global_position,0.4)
+			move.tween_property(cheese,"global_position",food_pos.global_position,0.1)
 		Global.cburger.cheese += 1
 	
 	if Input.is_action_just_released("left_click") and in_plate_lettuce:
 		in_plate_lettuce = false
 		for lettuce in get_tree().get_nodes_in_group("lettuce"):
 			var movel = lettuce.create_tween()
-			movel.tween_property(lettuce,"global_position",Vector2(-224.0,92),0.4)
+			movel.tween_property(lettuce,"global_position",lettucepos.global_position,0.1)
 		Global.cburger.lettuce += 1
 		print(Global.cburger.lettuce)
 
@@ -32,9 +40,20 @@ func _process(delta: float) -> void:
 		in_plate_lettuce = false
 		for tomato in get_tree().get_nodes_in_group("tomato"):
 			var movet = tomato.create_tween()
-			movet.tween_property(tomato,"global_position",Vector2(-140,150),0.4)
+			movet.tween_property(tomato,"global_position",tomatopos.global_position,0.1)
 		Global.cburger.lettuce += 1
 		print(Global.cburger.lettuce)
+	
+	if draggable:
+		if Input.is_action_just_pressed("left_click") and draggable:
+			offset = order.global_position - get_global_mouse_position()
+			Global.is_dragging=true
+			
+		if Input.is_action_pressed("left_click") and Global.is_dragging:
+			order.global_position = get_global_mouse_position() + offset
+		elif  Input.is_action_just_released("left_click"):
+			Global.is_dragging = false
+			draggable = true
 
 func _on_plate_area_entered(area: Area2D) -> void:
 	if area.is_in_group("cheese"):
@@ -44,4 +63,14 @@ func _on_plate_area_entered(area: Area2D) -> void:
 	if area.is_in_group("tomato"):
 		in_plate_tomato=true
 	
-	
+func _on_bun_pressed() -> void:
+	bun_1.global_position=bun_1_pos.global_position
+	bun_2.global_position=bun_2_pos.global_position
+
+func _on_plate_mouse_entered() -> void:
+	if not Global.is_dragging:
+		draggable=true
+
+func _on_plate_mouse_exited() -> void:
+	if not Global.is_dragging:
+		draggable=false

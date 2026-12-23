@@ -7,6 +7,10 @@
 [ext_resource type="Script" uid="uid://da37emdsigdkc" path="res://scrips/cheezebuzz/lettuce.gd" id="5_sxigc"]
 [ext_resource type="Script" uid="uid://cayw861nb3due" path="res://scrips/cheezebuzz/tomato.gd" id="6_v8v1p"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_dmx6q"]
+atlas = ExtResource("2_7vs2t")
+region = Rect2(3, 35, 28, 17)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_7vs2t"]
 atlas = ExtResource("2_7vs2t")
 region = Rect2(65, 207, 47, 43)
@@ -35,6 +39,14 @@ region = Rect2(168, 0, 17, 8)
 radius = 20.017883
 height = 83.93335
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_gtrf1"]
+atlas = ExtResource("2_7vs2t")
+region = Rect2(210, 5, 29, 12)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ckr4"]
+atlas = ExtResource("2_7vs2t")
+region = Rect2(209, 18, 31, 14)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_q4xgk"]
 atlas = ExtResource("2_7vs2t")
 region = Rect2(6, 2, 37, 21)
@@ -42,12 +54,25 @@ region = Rect2(6, 2, 37, 21)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q4xgk"]
 size = Vector2(171, 88)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_p05vq"]
+atlas = ExtResource("2_7vs2t")
+region = Rect2(144, 1, 16, 6)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ga47d"]
+atlas = ExtResource("2_7vs2t")
+region = Rect2(128, 0, 16, 7)
+
 [node name="cookingsytem_cheezebuzz" type="Node2D" unique_id=493173970]
 script = ExtResource("1_q4xgk")
 
 [node name="cheezebuzz" parent="." unique_id=192065637 instance=ExtResource("1_5a0ln")]
 
 [node name="lettuce,tomato,cheeze" type="Node2D" parent="." unique_id=1574479043]
+
+[node name="tray_bun" type="Sprite2D" parent="lettuce,tomato,cheeze" unique_id=1048265585]
+position = Vector2(474, 495)
+scale = Vector2(5, 5)
+texture = SubResource("AtlasTexture_dmx6q")
 
 [node name="tray" type="Sprite2D" parent="lettuce,tomato,cheeze" unique_id=899621595]
 position = Vector2(748, 519.00006)
@@ -101,8 +126,29 @@ position = Vector2(728, 519.0001)
 rotation = 1.5481354
 shape = SubResource("CapsuleShape2D_gtrf1")
 
+[node name="bun" type="TextureButton" parent="lettuce,tomato,cheeze" unique_id=1866706344]
+offset_left = 412.0
+offset_top = 465.0
+offset_right = 441.0
+offset_bottom = 477.0
+scale = Vector2(4, 4)
+texture_normal = SubResource("AtlasTexture_gtrf1")
+texture_hover = SubResource("AtlasTexture_5ckr4")
+
 [node name="order" type="Node2D" parent="." unique_id=1815379733]
 position = Vector2(4, 0)
+
+[node name="foodPos" type="Marker2D" parent="order" unique_id=1324459113]
+position = Vector2(-228, 12)
+gizmo_extents = 109.2
+
+[node name="lettucepos" type="Marker2D" parent="order" unique_id=1181480622]
+position = Vector2(-224, 92)
+gizmo_extents = 109.2
+
+[node name="tomatopos" type="Marker2D" parent="order" unique_id=2009639958]
+position = Vector2(-140, 150)
+gizmo_extents = 109.2
 
 [node name="plate" type="Area2D" parent="order" unique_id=1999619442]
 position = Vector2(539, 589)
@@ -115,18 +161,36 @@ texture = SubResource("AtlasTexture_q4xgk")
 position = Vector2(0.5, -3)
 shape = SubResource("RectangleShape2D_q4xgk")
 
+[node name="bun2" type="Node2D" parent="order" unique_id=1016249314]
+
+[node name="bun2" type="Sprite2D" parent="order/bun2" unique_id=687064229]
+position = Vector2(142.99951, 46252.996)
+scale = Vector2(5, 5)
+texture = SubResource("AtlasTexture_p05vq")
+
 [node name="lettuce" type="Node2D" parent="order" unique_id=883072271]
 
 [node name="cheese" type="Node2D" parent="order" unique_id=1549356719]
 
 [node name="tomato" type="Node2D" parent="order" unique_id=202621880]
 
+[node name="bun1" type="Node2D" parent="order" unique_id=326343512]
+
+[node name="bun1" type="Sprite2D" parent="order/bun1" unique_id=1152264534]
+position = Vector2(72.00009, 47692.996)
+scale = Vector2(5, 5)
+texture = SubResource("AtlasTexture_ga47d")
+
+[node name="bun1pos" type="Marker2D" parent="order" unique_id=845422974]
+position = Vector2(534, 560)
+gizmo_extents = 76.1
+
+[node name="bun2pos" type="Marker2D" parent="order" unique_id=1333408560]
+position = Vector2(535, 602)
+gizmo_extents = 76.1
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1218622400]
 position = Vector2(641, 353)
-
-[node name="foodPos" type="Marker2D" parent="." unique_id=1324459113]
-position = Vector2(-224, 12)
-gizmo_extents = 109.2
 
 [connection signal="body_entered" from="lettuce,tomato,cheeze/cheese/cheesearea" to="lettuce,tomato,cheeze/cheese" method="_on_cheesearea_body_entered"]
 [connection signal="body_exited" from="lettuce,tomato,cheeze/cheese/cheesearea" to="lettuce,tomato,cheeze/cheese" method="_on_cheesearea_body_exited"]
@@ -136,4 +200,7 @@ gizmo_extents = 109.2
 [connection signal="mouse_exited" from="lettuce,tomato,cheeze/lettuce/lettucearea" to="lettuce,tomato,cheeze/lettuce" method="_on_lettucearea_mouse_exited"]
 [connection signal="mouse_entered" from="lettuce,tomato,cheeze/tomato/tomatoarea" to="lettuce,tomato,cheeze/tomato" method="_on_tomatoarea_mouse_entered"]
 [connection signal="mouse_exited" from="lettuce,tomato,cheeze/tomato/tomatoarea" to="lettuce,tomato,cheeze/tomato" method="_on_tomatoarea_mouse_exited"]
+[connection signal="pressed" from="lettuce,tomato,cheeze/bun" to="." method="_on_bun_pressed"]
 [connection signal="area_entered" from="order/plate" to="." method="_on_plate_area_entered"]
+[connection signal="mouse_entered" from="order/plate" to="." method="_on_plate_mouse_entered"]
+[connection signal="mouse_exited" from="order/plate" to="." method="_on_plate_mouse_exited"]
