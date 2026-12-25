@@ -5,9 +5,13 @@
 [ext_resource type="Texture2D" uid="uid://bnsg36c8n4y01" path="res://assets/kitchen/kitchen.png" id="2_7vs2t"]
 [ext_resource type="AudioStream" uid="uid://bmfmrxl0gmx7j" path="res://assets/sfx/frying.mp3" id="4_gtrf1"]
 [ext_resource type="Script" uid="uid://dmfnmolbeuetu" path="res://scrips/cheezebuzz/cheese.gd" id="4_lfcq2"]
+[ext_resource type="Script" uid="uid://gkl6g52g7xp5" path="res://scrips/cheezebuzz/dispenser.gd" id="5_k4uuu"]
 [ext_resource type="Script" uid="uid://da37emdsigdkc" path="res://scrips/cheezebuzz/lettuce.gd" id="5_sxigc"]
+[ext_resource type="AudioStream" uid="uid://b7ptyh6qqu646" path="res://assets/sfx/pouring.mp3" id="6_5ckr4"]
+[ext_resource type="AudioStream" uid="uid://yst0jxsjamcu" path="res://assets/sfx/click.mp3" id="6_ga47d"]
 [ext_resource type="Script" uid="uid://cayw861nb3due" path="res://scrips/cheezebuzz/tomato.gd" id="6_v8v1p"]
 [ext_resource type="Script" uid="uid://bj8k5sxpgp08y" path="res://scrips/cheezebuzz/cooked_patty.gd" id="7_dmx6q"]
+[ext_resource type="Texture2D" uid="uid://sw0xcxsnnf5h" path="res://icon.svg" id="12_4e11v"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cmqj2"]
 atlas = ExtResource("2_7vs2t")
@@ -182,7 +186,7 @@ region = Rect2(231, 67, 1, 3)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_voftu"]
 atlas = ExtResource("2_7vs2t")
-region = Rect2(76, 49, 9, 3)
+region = Rect2(167, 50, 9, 3)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_x6sru"]
 atlas = ExtResource("2_7vs2t")
@@ -191,6 +195,22 @@ region = Rect2(176, 50, 9, 3)
 [sub_resource type="AtlasTexture" id="AtlasTexture_jsdve"]
 atlas = ExtResource("2_7vs2t")
 region = Rect2(179, 48, 3, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v35ml"]
+atlas = ExtResource("2_7vs2t")
+region = Rect2(166, 55, 10, 3)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wh4wb"]
+atlas = ExtResource("2_7vs2t")
+region = Rect2(176, 55, 10, 3)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kysva"]
+atlas = ExtResource("2_7vs2t")
+region = Rect2(167, 60, 9, 3)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hmkyi"]
+atlas = ExtResource("2_7vs2t")
+region = Rect2(176, 60, 9, 3)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dmx6q"]
 atlas = ExtResource("2_7vs2t")
@@ -295,44 +315,84 @@ texture_normal = SubResource("AtlasTexture_7osrn")
 texture_hover = SubResource("AtlasTexture_flefr")
 
 [node name="dispenser" type="Node2D" parent="." unique_id=315852997]
+script = ExtResource("5_k4uuu")
 
 [node name="dispenser" type="Sprite2D" parent="dispenser" unique_id=2120059706]
-position = Vector2(929, 492.00003)
+position = Vector2(933.4593, 492.00003)
 scale = Vector2(5, 5)
 texture = SubResource("AtlasTexture_gl15m")
 
+[node name="click" type="AudioStreamPlayer" parent="dispenser/dispenser" unique_id=180158264]
+stream = ExtResource("6_ga47d")
+volume_db = 3.961
+
+[node name="pouring" type="AudioStreamPlayer2D" parent="dispenser/dispenser" unique_id=1765564361]
+position = Vector2(-12.199997, -4.0000076)
+scale = Vector2(0.99999994, 0.99999994)
+stream = ExtResource("6_5ckr4")
+volume_db = 9.267
+
 [node name="colaf" type="Sprite2D" parent="dispenser/dispenser" unique_id=1688846372]
+visible = false
 modulate = Color(0.581033, 0.58103293, 0.5810329, 1)
 position = Vector2(-7.9999995, 3.5999932)
 texture = SubResource("AtlasTexture_vc53f")
 
 [node name="fantaf" type="Sprite2D" parent="dispenser/dispenser" unique_id=891287365]
+visible = false
 position = Vector2(2.9999998, 3.3999937)
 texture = SubResource("AtlasTexture_l5tnf")
 
 [node name="spritef" type="Sprite2D" parent="dispenser/dispenser" unique_id=711097528]
+visible = false
 position = Vector2(12.999999, 3.3999937)
 texture = SubResource("AtlasTexture_estp2")
 
-[node name="cola" type="TextureButton" parent="dispenser/dispenser" unique_id=1700877217]
-offset_left = -12.199999
-offset_top = -4.0000086
-offset_right = -3.1999989
-offset_bottom = -1.0000086
+[node name="cola_b" type="TextureButton" parent="dispenser/dispenser" unique_id=1700877217]
+offset_left = -12.483348
+offset_top = -3.6512232
+offset_right = -3.483348
+offset_bottom = -0.6512232
+toggle_mode = true
 texture_normal = SubResource("AtlasTexture_voftu")
 texture_pressed = SubResource("AtlasTexture_x6sru")
 
-[node name="on" type="Sprite2D" parent="dispenser/dispenser/cola" unique_id=1696372658]
-position = Vector2(3.9999998, -1.3999999)
+[node name="on_c" type="Sprite2D" parent="dispenser/dispenser/cola_b" unique_id=1696372658]
+visible = false
+position = Vector2(4, -1.3999999)
 texture = SubResource("AtlasTexture_jsdve")
 
-[node name="on2" type="Sprite2D" parent="dispenser/dispenser/cola" unique_id=745659629]
-position = Vector2(13.999999, -1.3999999)
+[node name="fanta_b" type="TextureButton" parent="dispenser/dispenser" unique_id=292947014]
+offset_left = -2.091858
+offset_top = -4.0000057
+offset_right = 7.908142
+offset_bottom = -1.0000057
+toggle_mode = true
+texture_normal = SubResource("AtlasTexture_v35ml")
+texture_pressed = SubResource("AtlasTexture_wh4wb")
+
+[node name="on_f" type="Sprite2D" parent="dispenser/dispenser/fanta_b" unique_id=745659629]
+visible = false
+position = Vector2(4.000003, -1.3999968)
+scale = Vector2(0.9999998, 0.9999998)
 texture = SubResource("AtlasTexture_jsdve")
 
-[node name="on3" type="Sprite2D" parent="dispenser/dispenser/cola" unique_id=707604513]
-position = Vector2(24.999998, -1.3999999)
+[node name="sprite_b" type="TextureButton" parent="dispenser/dispenser" unique_id=1619427574]
+offset_left = 8.708141
+offset_top = -4.0000057
+offset_right = 17.708141
+offset_bottom = -1.0000057
+toggle_mode = true
+texture_normal = SubResource("AtlasTexture_kysva")
+texture_pressed = SubResource("AtlasTexture_hmkyi")
+
+[node name="on_s" type="Sprite2D" parent="dispenser/dispenser/sprite_b" unique_id=707604513]
+visible = false
+position = Vector2(4.0000024, -1.3999969)
+scale = Vector2(0.99999994, 0.99999994)
 texture = SubResource("AtlasTexture_jsdve")
+
+[node name="cola2" type="Node2D" parent="dispenser/dispenser" unique_id=560253073]
 
 [node name="lettuce,tomato,cheeze" type="Node2D" parent="." unique_id=1574479043]
 
@@ -412,6 +472,9 @@ scale = Vector2(4, 4)
 texture_normal = SubResource("AtlasTexture_gtrf1")
 texture_hover = SubResource("AtlasTexture_5ckr4")
 
+[node name="orderpos" type="Marker2D" parent="." unique_id=1487005847]
+position = Vector2(4, 0)
+
 [node name="order" type="Node2D" parent="." unique_id=1815379733]
 position = Vector2(4, 0)
 
@@ -475,7 +538,18 @@ gizmo_extents = 76.1
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1218622400]
 position = Vector2(641, 353)
 
+[node name="reset_plate" type="TextureButton" parent="." unique_id=1418159592]
+offset_left = 556.0
+offset_top = 655.0
+offset_right = 684.0
+offset_bottom = 783.0
+texture_normal = ExtResource("12_4e11v")
+texture_pressed = ExtResource("12_4e11v")
+
 [connection signal="pressed" from="pan,gas/patty_tray" to="." method="_on_patty_tray_pressed"]
+[connection signal="toggled" from="dispenser/dispenser/cola_b" to="dispenser" method="_on_cola_toggled"]
+[connection signal="toggled" from="dispenser/dispenser/fanta_b" to="dispenser" method="_on_fanta_toggled"]
+[connection signal="toggled" from="dispenser/dispenser/sprite_b" to="dispenser" method="_on_sprite_toggled"]
 [connection signal="body_entered" from="lettuce,tomato,cheeze/cheese/cheesearea" to="lettuce,tomato,cheeze/cheese" method="_on_cheesearea_body_entered"]
 [connection signal="body_exited" from="lettuce,tomato,cheeze/cheese/cheesearea" to="lettuce,tomato,cheeze/cheese" method="_on_cheesearea_body_exited"]
 [connection signal="mouse_entered" from="lettuce,tomato,cheeze/cheese/cheesearea" to="lettuce,tomato,cheeze/cheese" method="_on_cheesearea_mouse_entered"]
@@ -490,3 +564,4 @@ position = Vector2(641, 353)
 [connection signal="area_entered" from="order/plate" to="." method="_on_plate_area_entered"]
 [connection signal="mouse_entered" from="order/plate" to="." method="_on_plate_mouse_entered"]
 [connection signal="mouse_exited" from="order/plate" to="." method="_on_plate_mouse_exited"]
+[connection signal="pressed" from="reset_plate" to="." method="_on_reset_plate_pressed"]

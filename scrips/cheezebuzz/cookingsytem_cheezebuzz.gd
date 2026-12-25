@@ -10,12 +10,13 @@ extends Node2D
 @onready var lettucepos: Marker2D = $order/lettucepos
 @onready var tomatopos: Marker2D = $order/tomatopos
 @onready var pattypos: Marker2D = $order/pattypos
-
+@onready var orderpos: Marker2D = $orderpos
 
 @onready var patty: AnimatedSprite2D = $"pan,gas/pan/patty"
 @onready var frying_sfx: AudioStreamPlayer2D = $"pan,gas/pan/frying_sfx"
 @onready var cooked: AnimationPlayer = $"pan,gas/pan/cooked"
 
+@onready var plate = get_node("order")
 
 var in_plate_cheese:=false
 var in_plate_lettuce:=false
@@ -106,7 +107,7 @@ func _on_patty_tray_pressed() -> void:
 		frying_sfx.playing=1
 		await get_tree().create_timer(1).timeout
 		patty.play("idle")
-		frying_sfx.playing=0
+		frying_sfx.playing=0	
 		patty_cooked=true
 		if patty_cooked:
 			cooked.play("cooked")
@@ -114,4 +115,8 @@ func _on_patty_tray_pressed() -> void:
 		await get_tree().create_timer(8).timeout
 		cooked.play("burned")
 		Global.patty_burned = true
-		
+
+func _on_reset_plate_pressed() -> void:
+	plate.queue_redraw()
+	print("press")
+	
