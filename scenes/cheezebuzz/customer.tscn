@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://c5y5smqqiklh8"]
+
+[ext_resource type="Script" uid="uid://gfgl33s6cfx7" path="res://scrips/cheezebuzz/customer.gd" id="1_dinvd"]
+[ext_resource type="Texture2D" uid="uid://04bckmeyc5av" path="res://assets/kitchen/customer.png" id="2_0by1c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d1f8o"]
+atlas = ExtResource("2_0by1c")
+region = Rect2(9, 48, 14, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5oc2i"]
+atlas = ExtResource("2_0by1c")
+region = Rect2(41, 48, 14, 41)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f6bfm"]
+atlas = ExtResource("2_0by1c")
+region = Rect2(73, 48, 14, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s8k4j"]
+atlas = ExtResource("2_0by1c")
+region = Rect2(105, 48, 14, 41)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0by1c"]
+atlas = ExtResource("2_0by1c")
+region = Rect2(4, 0, 24, 39)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ocl3k"]
+atlas = ExtResource("2_0by1c")
+region = Rect2(36, 0, 24, 39)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_da621"]
+atlas = ExtResource("2_0by1c")
+region = Rect2(68, 0, 24, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k2w6l"]
+atlas = ExtResource("2_0by1c")
+region = Rect2(100, 0, 24, 39)
+
+[node name="customer" type="Node2D" unique_id=542068586]
+scale = Vector2(5, 5)
+script = ExtResource("1_dinvd")
+customers_side = Array[Texture2D]([SubResource("AtlasTexture_d1f8o"), SubResource("AtlasTexture_5oc2i"), SubResource("AtlasTexture_f6bfm"), SubResource("AtlasTexture_s8k4j")])
+customers_front = Array[Texture2D]([SubResource("AtlasTexture_0by1c"), SubResource("AtlasTexture_ocl3k"), SubResource("AtlasTexture_da621"), SubResource("AtlasTexture_k2w6l")])
+
+[node name="customer" type="Sprite2D" parent="." unique_id=1479473694]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2112200625]

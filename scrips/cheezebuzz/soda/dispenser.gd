@@ -60,6 +60,7 @@ func _on_sprite_toggled(toggled_on: bool) -> void:
 		on_s.show()
 		spritef.show()
 		await get_tree().create_timer(5).timeout
+		Global.sprite_full=true
 		pouring.playing=false
 		on_s.hide()
 		spritef.hide()

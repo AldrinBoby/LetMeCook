@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://cayw861nb3due" path="res://scrips/cheezebuzz/burger/tomato.gd" id="6_v8v1p"]
 [ext_resource type="Script" uid="uid://bj8k5sxpgp08y" path="res://scrips/cheezebuzz/burger/cooked_patty.gd" id="7_dmx6q"]
 [ext_resource type="Script" uid="uid://82sjv2rcenov" path="res://scrips/cheezebuzz/soda/fanta.gd" id="7_tqt57"]
+[ext_resource type="Script" uid="uid://dk0lcp6mtiwmc" path="res://scrips/cheezebuzz/soda/sprite.gd" id="8_r6xt7"]
 [ext_resource type="Texture2D" uid="uid://sw0xcxsnnf5h" path="res://icon.svg" id="12_4e11v"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cmqj2"]
@@ -381,6 +382,7 @@ scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("RectangleShape2D_p05vq")
 
 [node name="sprite" type="Node2D" parent="dispenser/dispenser/sodas" unique_id=103521915]
+script = ExtResource("8_r6xt7")
 
 [node name="spritepic" type="Sprite2D" parent="dispenser/dispenser/sodas/sprite" unique_id=134885297]
 position = Vector2(998.99994, 535)
@@ -620,11 +622,31 @@ offset_bottom = 783.0
 texture_normal = ExtResource("12_4e11v")
 texture_pressed = ExtResource("12_4e11v")
 
+[node name="customerpos" type="Node2D" parent="." unique_id=484754411]
+
+[node name="1" type="Marker2D" parent="customerpos" unique_id=750169191]
+position = Vector2(186, 328)
+gizmo_extents = 195.3
+
+[node name="2" type="Marker2D" parent="customerpos" unique_id=1761008410]
+position = Vector2(459, 329)
+gizmo_extents = 195.3
+
+[node name="3" type="Marker2D" parent="customerpos" unique_id=1103282684]
+position = Vector2(772, 329)
+gizmo_extents = 195.3
+
+[node name="4" type="Marker2D" parent="customerpos" unique_id=1177318339]
+position = Vector2(1107, 329)
+gizmo_extents = 195.3
+
 [connection signal="pressed" from="pan,gas/patty_tray" to="." method="_on_patty_tray_pressed"]
 [connection signal="mouse_entered" from="dispenser/dispenser/sodas/cola/colaarea" to="dispenser/dispenser/sodas/cola" method="_on_colaarea_mouse_entered"]
 [connection signal="mouse_exited" from="dispenser/dispenser/sodas/cola/colaarea" to="dispenser/dispenser/sodas/cola" method="_on_colaarea_mouse_exited"]
 [connection signal="mouse_entered" from="dispenser/dispenser/sodas/fanta/fantaarea" to="dispenser/dispenser/sodas/fanta" method="_on_fantaarea_mouse_entered"]
 [connection signal="mouse_exited" from="dispenser/dispenser/sodas/fanta/fantaarea" to="dispenser/dispenser/sodas/fanta" method="_on_fantaarea_mouse_exited"]
+[connection signal="mouse_entered" from="dispenser/dispenser/sodas/sprite/spritearea" to="dispenser/dispenser/sodas/sprite" method="_on_spritearea_mouse_entered"]
+[connection signal="mouse_exited" from="dispenser/dispenser/sodas/sprite/spritearea" to="dispenser/dispenser/sodas/sprite" method="_on_spritearea_mouse_exited"]
 [connection signal="toggled" from="dispenser/dispenser/cola_b" to="dispenser" method="_on_cola_toggled"]
 [connection signal="toggled" from="dispenser/dispenser/fanta_b" to="dispenser" method="_on_fanta_toggled"]
 [connection signal="toggled" from="dispenser/dispenser/sprite_b" to="dispenser" method="_on_sprite_toggled"]

@@ -14,6 +14,7 @@ var patty_burned := false
 
 var cola_full:=false
 var fanta_full:=false
+var sprite_full:=false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass
