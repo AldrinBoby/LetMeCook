@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dagjhfff7iaf7"]
+
+[ext_resource type="Texture2D" uid="uid://bnsg36c8n4y01" path="res://assets/kitchen/kitchen.png" id="1_1lu8m"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1xl5g"]
+atlas = ExtResource("1_1lu8m")
+region = Rect2(228, 79, 8, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_peweb"]
+size = Vector2(48.5, 60.5)
+
+[node name="full_fanta" type="Node2D" unique_id=741196966 groups=["fanta"]]
+
+[node name="fantapic" type="Sprite2D" parent="." unique_id=1868223243]
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_1xl5g")
+
+[node name="fantaarea" type="Area2D" parent="." unique_id=673924134]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="fantaarea" unique_id=1493281195]
+position = Vector2(-0.25, -0.25)
+shape = SubResource("RectangleShape2D_peweb")

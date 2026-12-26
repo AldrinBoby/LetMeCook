@@ -23,6 +23,7 @@ func _on_cola_toggled(toggled_on: bool) -> void:
 		on_c.show()
 		colaf.show()
 		await get_tree().create_timer(5).timeout
+		Global.cola_full=true
 		pouring.playing=false
 		on_c.hide()
 		colaf.hide()
@@ -33,6 +34,7 @@ func _on_cola_toggled(toggled_on: bool) -> void:
 		on_c.hide()
 		colaf.hide()
 
+
 func _on_fanta_toggled(toggled_on: bool) -> void:
 	if toggled_on:
 		click.play()
@@ -40,6 +42,7 @@ func _on_fanta_toggled(toggled_on: bool) -> void:
 		on_f.show()
 		fantaf.show()
 		await get_tree().create_timer(5).timeout
+		Global.fanta_full=true
 		pouring.playing=false
 		on_f.hide()
 		fantaf.hide()

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://hm56eel5o4gi"]
+
+[ext_resource type="Texture2D" uid="uid://bnsg36c8n4y01" path="res://assets/kitchen/kitchen.png" id="1_1xl5g"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p05vq"]
+atlas = ExtResource("1_1xl5g")
+region = Rect2(212, 79, 8, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fi7dn"]
+size = Vector2(40, 50)
+
+[node name="full_cola" type="Node2D" unique_id=58796115 groups=["cola"]]
+
+[node name="colapic" type="Sprite2D" parent="." unique_id=745621298]
+scale = Vector2(6, 6)
+texture = SubResource("AtlasTexture_p05vq")
+
+[node name="colaarea" type="Area2D" parent="." unique_id=1430130090]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="colaarea" unique_id=942074905]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_fi7dn")
