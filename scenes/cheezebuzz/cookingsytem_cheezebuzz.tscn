@@ -14,7 +14,6 @@
 [ext_resource type="Script" uid="uid://bj8k5sxpgp08y" path="res://scrips/cheezebuzz/burger/cooked_patty.gd" id="7_dmx6q"]
 [ext_resource type="Script" uid="uid://82sjv2rcenov" path="res://scrips/cheezebuzz/soda/fanta.gd" id="7_tqt57"]
 [ext_resource type="Script" uid="uid://dk0lcp6mtiwmc" path="res://scrips/cheezebuzz/soda/sprite.gd" id="8_r6xt7"]
-[ext_resource type="Texture2D" uid="uid://sw0xcxsnnf5h" path="res://icon.svg" id="12_4e11v"]
 [ext_resource type="PackedScene" uid="uid://c5y5smqqiklh8" path="res://scenes/cheezebuzz/customer.tscn" id="16_6h5lv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cmqj2"]
@@ -294,6 +293,14 @@ region = Rect2(144, 1, 16, 6)
 [sub_resource type="AtlasTexture" id="AtlasTexture_ga47d"]
 atlas = ExtResource("2_7vs2t")
 region = Rect2(128, 0, 16, 7)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5p3ul"]
+atlas = ExtResource("2_7vs2t")
+region = Rect2(288, 224, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t6y1i"]
+atlas = ExtResource("2_7vs2t")
+region = Rect2(306, 225, 17, 15)
 
 [node name="cookingsytem_cheezebuzz" type="Node2D" unique_id=493173970]
 script = ExtResource("1_q4xgk")
@@ -621,12 +628,13 @@ gizmo_extents = 76.1
 [node name="soda" type="Node2D" parent="order" unique_id=1735259429]
 
 [node name="reset_plate" type="TextureButton" parent="." unique_id=1418159592]
-offset_left = 556.0
-offset_top = 655.0
-offset_right = 684.0
-offset_bottom = 783.0
-texture_normal = ExtResource("12_4e11v")
-texture_pressed = ExtResource("12_4e11v")
+offset_left = 1210.0
+offset_top = 651.0
+offset_right = 1226.0
+offset_bottom = 667.0
+scale = Vector2(4, 4)
+texture_normal = SubResource("AtlasTexture_5p3ul")
+texture_pressed = SubResource("AtlasTexture_t6y1i")
 
 [connection signal="pressed" from="pan,gas/patty_tray" to="." method="_on_patty_tray_pressed"]
 [connection signal="mouse_entered" from="dispenser/dispenser/sodas/cola/colaarea" to="dispenser/dispenser/sodas/cola" method="_on_colaarea_mouse_entered"]

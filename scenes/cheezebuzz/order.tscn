@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://bdvcot8cjstcx"]
+
+[ext_resource type="Texture2D" uid="uid://bnsg36c8n4y01" path="res://assets/kitchen/kitchen.png" id="1_loltg"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q4xgk"]
+atlas = ExtResource("1_loltg")
+region = Rect2(6, 2, 37, 21)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q4xgk"]
+size = Vector2(171, 88)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p05vq"]
+atlas = ExtResource("1_loltg")
+region = Rect2(144, 1, 16, 6)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ga47d"]
+atlas = ExtResource("1_loltg")
+region = Rect2(128, 0, 16, 7)
+
+[node name="order" type="Node2D" unique_id=1307247835]
+
+[node name="foodPos" type="Marker2D" parent="." unique_id=1613324684]
+position = Vector2(-228, 12)
+gizmo_extents = 109.2
+
+[node name="lettucepos" type="Marker2D" parent="." unique_id=2106670733]
+position = Vector2(-224, 92)
+gizmo_extents = 109.2
+
+[node name="pattypos" type="Marker2D" parent="." unique_id=985028379]
+position = Vector2(536, 590)
+gizmo_extents = 109.2
+
+[node name="tomatopos" type="Marker2D" parent="." unique_id=198773420]
+position = Vector2(-140, 150)
+gizmo_extents = 109.2
+
+[node name="plate" type="Area2D" parent="." unique_id=360464701]
+position = Vector2(539, 589)
+
+[node name="platepic" type="Sprite2D" parent="plate" unique_id=1294144141]
+scale = Vector2(5, 5)
+texture = SubResource("AtlasTexture_q4xgk")
+
+[node name="plate_collision" type="CollisionShape2D" parent="plate" unique_id=1723393067 groups=["burger"]]
+position = Vector2(0.5, -3)
+shape = SubResource("RectangleShape2D_q4xgk")
+
+[node name="bun2" type="Node2D" parent="." unique_id=1746206627]
+
+[node name="bun2" type="Sprite2D" parent="bun2" unique_id=554723896]
+position = Vector2(142.99951, 46252.996)
+scale = Vector2(5, 5)
+texture = SubResource("AtlasTexture_p05vq")
+
+[node name="lettuce" type="Node2D" parent="." unique_id=1871254707]
+
+[node name="patty" type="Node2D" parent="." unique_id=24921234]
+
+[node name="cheese" type="Node2D" parent="." unique_id=1874001223]
+
+[node name="tomato" type="Node2D" parent="." unique_id=841336647]
+
+[node name="bun1" type="Node2D" parent="." unique_id=207612437]
+
+[node name="bun1" type="Sprite2D" parent="bun1" unique_id=908363810]
+position = Vector2(72.00009, 47692.996)
+scale = Vector2(5, 5)
+texture = SubResource("AtlasTexture_ga47d")
+
+[node name="bun1pos" type="Marker2D" parent="." unique_id=1677492329]
+position = Vector2(534, 560)
+gizmo_extents = 76.1
+
+[node name="bun2pos" type="Marker2D" parent="." unique_id=2098703730]
+position = Vector2(535, 602)
+gizmo_extents = 76.1
+
+[node name="soda" type="Node2D" parent="." unique_id=6120301]

@@ -12,11 +12,18 @@ extends Node2D
 @onready var pattypos: Marker2D = $order/pattypos
 @onready var orderpos: Marker2D = $orderpos
 
-@onready var patty: AnimatedSprite2D = $"pan,gas/pan/patty"
+@onready var pattya: AnimatedSprite2D = $"pan,gas/pan/patty"
 @onready var frying_sfx: AudioStreamPlayer2D = $"pan,gas/pan/frying_sfx"
 @onready var cooked: AnimationPlayer = $"pan,gas/pan/cooked"
 
 @onready var plate = get_node("order")
+
+@onready var lettuce: Node2D = $order/lettuce
+@onready var patty: Node2D = $order/patty
+@onready var cheese: Node2D = $order/cheese
+@onready var tomato: Node2D = $order/tomato
+@onready var soda: Node2D = $order/soda
+
 
 var in_plate_cheese:=false
 var in_plate_lettuce:=false
@@ -46,7 +53,7 @@ func _process(delta: float) -> void:
 			var movel = lettuce.create_tween()
 			movel.tween_property(lettuce,"global_position",lettucepos.global_position,0.1)
 		Global.cburger.lettuce += 1
-		print(Global.cburger.lettuce)
+
 
 	if Input.is_action_just_released("left_click") and in_plate_tomato:
 		in_plate_lettuce = false
@@ -74,7 +81,7 @@ func _process(delta: float) -> void:
 			draggable = true
 	if patty_cooked and Input.is_action_just_pressed("left_click"):
 		patty_cooked=false
-		patty.hide()
+		pattya.hide()
 func _on_plate_area_entered(area: Area2D) -> void:
 	if area.is_in_group("cheese"):
 		in_plate_cheese=true
@@ -84,7 +91,6 @@ func _on_plate_area_entered(area: Area2D) -> void:
 		in_plate_tomato=true
 	if area.get_parent().is_in_group("patty"):
 		in_plate_patty=true
-	print(in_plate_patty)
 	
 func _on_bun_pressed() -> void:
 	bun_1.global_position=bun_1_pos.global_position
@@ -101,12 +107,12 @@ func _on_plate_mouse_exited() -> void:
 func _on_patty_tray_pressed() -> void:
 	if pan_free:
 		Global.patty_burned = false
-		patty.show()
+		pattya.show()
 		cooked.play("RESET")
-		patty.play("burn")
+		pattya.play("burn")
 		frying_sfx.playing=1
 		await get_tree().create_timer(1).timeout
-		patty.play("idle")
+		pattya.play("idle")
 		frying_sfx.playing=0	
 		patty_cooked=true
 		if patty_cooked:
@@ -117,6 +123,20 @@ func _on_patty_tray_pressed() -> void:
 		Global.patty_burned = true
 
 func _on_reset_plate_pressed() -> void:
-	plate.queue_redraw()
-	print("press")
+	reset_food()
 	
+func reset_food():
+	for cheese1 in cheese.get_children():
+		cheese1.queue_free()
+	for lettuce1 in lettuce.get_children():
+		lettuce1.queue_free()
+	for tomato1 in tomato.get_children():
+		tomato1.queue_free()
+	for patty1 in patty.get_children():
+		patty1.queue_free()
+	for soda1 in soda.get_children():
+		soda1.queue_free()
+	bun_1.position=Vector2(10000,10000)
+	bun_2.position=Vector2(10000,10000)
+	order.global_position=orderpos.global_position
+	Global.cburger = Global.burger.new()

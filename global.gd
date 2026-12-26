@@ -20,7 +20,10 @@ var one_loc:=true
 var two_loc:=true
 var three_loc:=true
 var four_loc:=true
-# Called when the node enters the scene tree for the first time.
+
+
+
+
 func _ready() -> void:
 	pass
 

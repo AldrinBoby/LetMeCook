@@ -10,11 +10,20 @@ extends Node2D
 @export var customers_side:Array[Texture2D]
 @export var customers_front:Array[Texture2D]
 
+var level:int=1
 var pos 
 var customer_no
-
-
+var rand_lvl
 func _ready() -> void:
+	var rand_f = randf()
+	match level:
+		1:
+			if rand_f<0.1:
+				rand_lvl= randi_range(5,10) 
+			elif 0.1<rand_f>0.4:
+				rand_lvl= randi_range(3,4)
+			else:
+				randi_range(1,2)
 	customer_no=randi_range(0,3)
 	customer.texture=customers_side[customer_no]
 	pos = randi_range(1,4)
