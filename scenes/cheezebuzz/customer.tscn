@@ -35,12 +35,39 @@ region = Rect2(68, 0, 24, 40)
 atlas = ExtResource("2_0by1c")
 region = Rect2(100, 0, 24, 39)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0by1c"]
+size = Vector2(22, 36)
+
 [node name="customer" type="Node2D" unique_id=542068586]
-scale = Vector2(5, 5)
 script = ExtResource("1_dinvd")
 customers_side = Array[Texture2D]([SubResource("AtlasTexture_d1f8o"), SubResource("AtlasTexture_5oc2i"), SubResource("AtlasTexture_f6bfm"), SubResource("AtlasTexture_s8k4j")])
 customers_front = Array[Texture2D]([SubResource("AtlasTexture_0by1c"), SubResource("AtlasTexture_ocl3k"), SubResource("AtlasTexture_da621"), SubResource("AtlasTexture_k2w6l")])
 
 [node name="customer" type="Sprite2D" parent="." unique_id=1479473694]
+position = Vector2(-70, 328)
+scale = Vector2(5, 5)
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=2112200625]
+[node name="Area2D" type="Area2D" parent="customer" unique_id=1630995661]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="customer/Area2D" unique_id=1154075383]
+position = Vector2(0.19999981, 0)
+scale = Vector2(0.99999976, 0.99999976)
+shape = SubResource("RectangleShape2D_0by1c")
+
+[node name="customerpos" type="Node2D" parent="." unique_id=474127504]
+
+[node name="1" type="Marker2D" parent="customerpos" unique_id=1006077749]
+position = Vector2(186, 328)
+gizmo_extents = 195.3
+
+[node name="2" type="Marker2D" parent="customerpos" unique_id=2145826462]
+position = Vector2(459, 329)
+gizmo_extents = 195.3
+
+[node name="3" type="Marker2D" parent="customerpos" unique_id=713672855]
+position = Vector2(772, 329)
+gizmo_extents = 195.3
+
+[node name="4" type="Marker2D" parent="customerpos" unique_id=1738099712]
+position = Vector2(1107, 329)
+gizmo_extents = 195.3

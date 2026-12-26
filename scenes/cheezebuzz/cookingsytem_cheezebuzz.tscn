@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://82sjv2rcenov" path="res://scrips/cheezebuzz/soda/fanta.gd" id="7_tqt57"]
 [ext_resource type="Script" uid="uid://dk0lcp6mtiwmc" path="res://scrips/cheezebuzz/soda/sprite.gd" id="8_r6xt7"]
 [ext_resource type="Texture2D" uid="uid://sw0xcxsnnf5h" path="res://icon.svg" id="12_4e11v"]
+[ext_resource type="PackedScene" uid="uid://c5y5smqqiklh8" path="res://scenes/cheezebuzz/customer.tscn" id="16_6h5lv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_cmqj2"]
 atlas = ExtResource("2_7vs2t")
@@ -296,6 +297,14 @@ region = Rect2(128, 0, 16, 7)
 
 [node name="cookingsytem_cheezebuzz" type="Node2D" unique_id=493173970]
 script = ExtResource("1_q4xgk")
+
+[node name="customer" parent="." unique_id=542068586 instance=ExtResource("16_6h5lv")]
+
+[node name="customer2" parent="." unique_id=158106656 instance=ExtResource("16_6h5lv")]
+
+[node name="customer3" parent="." unique_id=158018811 instance=ExtResource("16_6h5lv")]
+
+[node name="customer4" parent="." unique_id=1320977322 instance=ExtResource("16_6h5lv")]
 
 [node name="cheezebuzz" parent="." unique_id=192065637 instance=ExtResource("1_5a0ln")]
 
@@ -611,9 +620,6 @@ gizmo_extents = 76.1
 
 [node name="soda" type="Node2D" parent="order" unique_id=1735259429]
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1218622400]
-position = Vector2(641, 353)
-
 [node name="reset_plate" type="TextureButton" parent="." unique_id=1418159592]
 offset_left = 556.0
 offset_top = 655.0
@@ -621,24 +627,6 @@ offset_right = 684.0
 offset_bottom = 783.0
 texture_normal = ExtResource("12_4e11v")
 texture_pressed = ExtResource("12_4e11v")
-
-[node name="customerpos" type="Node2D" parent="." unique_id=484754411]
-
-[node name="1" type="Marker2D" parent="customerpos" unique_id=750169191]
-position = Vector2(186, 328)
-gizmo_extents = 195.3
-
-[node name="2" type="Marker2D" parent="customerpos" unique_id=1761008410]
-position = Vector2(459, 329)
-gizmo_extents = 195.3
-
-[node name="3" type="Marker2D" parent="customerpos" unique_id=1103282684]
-position = Vector2(772, 329)
-gizmo_extents = 195.3
-
-[node name="4" type="Marker2D" parent="customerpos" unique_id=1177318339]
-position = Vector2(1107, 329)
-gizmo_extents = 195.3
 
 [connection signal="pressed" from="pan,gas/patty_tray" to="." method="_on_patty_tray_pressed"]
 [connection signal="mouse_entered" from="dispenser/dispenser/sodas/cola/colaarea" to="dispenser/dispenser/sodas/cola" method="_on_colaarea_mouse_entered"]
